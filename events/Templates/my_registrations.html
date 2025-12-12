@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Registrations</title>
+</head>
+<body>
+    <h1>My Event Registrations</h1>
+
+    <form method="GET">
+        <label for="username">Enter Username:</label>
+        <input type="text" name="username" id="username" required>
+        <button type="submit">View Registrations</button>
+    </form>
+
+    <br>
+
+    {% if student %}
+        <h2>Registrations for {{ student.user.firstname }} {{ student.user.lastname }}</h2>
+
+        {% if registrations %}
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Event Title</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Date Registered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registrations %}
+                    <tr>
+                        <td>{{ reg.event.event_title }}</td>
+                        <td>{{ reg.event.date_of_event }}</td>
+                        <td>{{ reg.status }}</td>
+                        <td>{{ reg.date_registered }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>You have no event registrations.</p>
+        {% endif %}
+    {% endif %}
+
+    <br>
+    <a href="{% url 'event_list' %}">Back to Event List</a>
+</body>
+</html>

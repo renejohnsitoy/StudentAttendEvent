@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register for Event</title>
+</head>
+<body>
+    <h1>Register for Event</h1>
+
+    <h2>{{ event.event_title }}</h2>
+    <p><strong>Date:</strong> {{ event.date_of_event }}</p>
+    <p><strong>Room:</strong> {{ event.room.room_name }}</p>
+    <p><strong>Current Participants:</strong> {{ event.get_current_participants }}/{{ event.max_participants }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="username">Student Username:</label>
+        <input type="text" name="username" id="username" required>
+        <br><br>
+        <button type="submit">Confirm Registration</button>
+        <a href="{% url 'event_list' %}"><button type="button">Cancel</button></a>
+    </form>
+</body>
+</html>
